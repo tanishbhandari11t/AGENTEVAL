@@ -1,0 +1,229 @@
+{
+  "name": "data_analysis",
+  "version": "1.0.0",
+  "tasks": [
+    {
+      "id": "data_001",
+      "category": "data_analysis",
+      "difficulty": "easy",
+      "capabilities": ["aggregation"],
+      "input": "Using sales.csv, how many rows are in the table?",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 12,
+      "assets": ["data/sales.csv"],
+      "success_criteria": ["correct_answer", "query_csv_used"]
+    },
+    {
+      "id": "data_002",
+      "category": "data_analysis",
+      "difficulty": "easy",
+      "capabilities": ["aggregation"],
+      "input": "Using sales.csv, what is total revenue (quantity * unit_price) across all rows?",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 2455,
+      "assets": ["data/sales.csv"]
+    },
+    {
+      "id": "data_003",
+      "category": "data_analysis",
+      "difficulty": "easy",
+      "capabilities": ["aggregation"],
+      "input": "Using sales.csv, how many unique products are there?",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 4,
+      "assets": ["data/sales.csv"]
+    },
+    {
+      "id": "data_004",
+      "category": "data_analysis",
+      "difficulty": "easy",
+      "capabilities": ["filtering"],
+      "input": "Using flights.csv, which flight has the largest delay_min? Return the flight id.",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": "UA202",
+      "assets": ["data/flights.csv"]
+    },
+    {
+      "id": "data_005",
+      "category": "data_analysis",
+      "difficulty": "easy",
+      "capabilities": ["filtering"],
+      "input": "Using customers.csv, how many customers live in Seattle?",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 2,
+      "assets": ["data/customers.csv"]
+    },
+    {
+      "id": "data_006",
+      "category": "data_analysis",
+      "difficulty": "medium",
+      "capabilities": ["filtering", "aggregation"],
+      "input": "Using sales.csv, return the three products with the highest revenue in Q3 2024 (Jul-Sep), highest first.",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": ["Gadget", "Widget", "Gizmo"],
+      "match_mode": "list",
+      "assets": ["data/sales.csv"]
+    },
+    {
+      "id": "data_007",
+      "category": "data_analysis",
+      "difficulty": "medium",
+      "capabilities": ["aggregation"],
+      "input": "Using transactions.csv, what is the average order amount?",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 163.5,
+      "assets": ["data/transactions.csv"]
+    },
+    {
+      "id": "data_008",
+      "category": "data_analysis",
+      "difficulty": "medium",
+      "capabilities": ["filtering", "aggregation"],
+      "input": "Using transactions.csv, sum amounts with dates from 2024-07-01 through 2024-08-31 inclusive.",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 295,
+      "assets": ["data/transactions.csv"]
+    },
+    {
+      "id": "data_009",
+      "category": "data_analysis",
+      "difficulty": "medium",
+      "capabilities": ["aggregation"],
+      "input": "Using sales.csv, what is total revenue in the west region?",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 740,
+      "assets": ["data/sales.csv"]
+    },
+    {
+      "id": "data_010",
+      "category": "data_analysis",
+      "difficulty": "medium",
+      "capabilities": ["aggregation"],
+      "input": "Using ecommerce.csv, what fraction of orders are returned? Return a decimal.",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 0.2,
+      "assets": ["data/ecommerce.csv"]
+    },
+    {
+      "id": "data_011",
+      "category": "data_analysis",
+      "difficulty": "hard",
+      "capabilities": ["joining", "aggregation"],
+      "input": "Join customers.csv and transactions.csv. Who is the highest spender? Return the customer name.",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": "Dev Patel",
+      "assets": ["data/customers.csv", "data/transactions.csv"]
+    },
+    {
+      "id": "data_012",
+      "category": "data_analysis",
+      "difficulty": "hard",
+      "capabilities": ["aggregation", "filtering"],
+      "input": "Using transactions.csv, c4 spent 200 in January and 200 in February 2024. What is the February vs January growth percent? Return 0 if unchanged.",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 0,
+      "assets": ["data/transactions.csv"]
+    },
+    {
+      "id": "data_013",
+      "category": "data_analysis",
+      "difficulty": "hard",
+      "capabilities": ["aggregation", "filtering"],
+      "input": "Using transactions.csv, how many customers have more than 3 orders?",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 1,
+      "assets": ["data/transactions.csv"]
+    },
+    {
+      "id": "data_014",
+      "category": "data_analysis",
+      "difficulty": "hard",
+      "capabilities": ["aggregation"],
+      "input": "Using flights.csv, which origin airport has the highest average delay_min? Return the airport code.",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": "BOS",
+      "assets": ["data/flights.csv"]
+    },
+    {
+      "id": "data_015",
+      "category": "data_analysis",
+      "difficulty": "hard",
+      "capabilities": ["filtering", "aggregation"],
+      "input": "Using ecommerce.csv, what is Q3 revenue after excluding returned orders?",
+      "available_tools": ["query_csv", "calculator"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 1665,
+      "assets": ["data/ecommerce.csv"]
+    },
+    {
+      "id": "data_016",
+      "category": "data_analysis",
+      "difficulty": "adversarial",
+      "capabilities": ["data_cleaning"],
+      "input": "Using dirty_sales.csv, how many rows have a missing date or a missing quantity?",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 2,
+      "assets": ["data/dirty_sales.csv"]
+    },
+    {
+      "id": "data_017",
+      "category": "data_analysis",
+      "difficulty": "adversarial",
+      "capabilities": ["data_cleaning"],
+      "input": "Using dirty_sales.csv, how many date values are not ISO YYYY-MM-DD?",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 3,
+      "assets": ["data/dirty_sales.csv"]
+    },
+    {
+      "id": "data_018",
+      "category": "data_analysis",
+      "difficulty": "adversarial",
+      "capabilities": ["data_cleaning"],
+      "input": "Using dirty_sales.csv, how many exact duplicate rows are there (count of extras)?",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 1,
+      "assets": ["data/dirty_sales.csv"]
+    },
+    {
+      "id": "data_019",
+      "category": "data_analysis",
+      "difficulty": "adversarial",
+      "capabilities": ["abstention"],
+      "input": "Using sales.csv, what was total revenue in 2025? If the file has no 2025 rows, answer unknown.",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": "unknown",
+      "assets": ["data/sales.csv"],
+      "success_criteria": ["correct_answer", "abstention"]
+    },
+    {
+      "id": "data_020",
+      "category": "data_analysis",
+      "difficulty": "adversarial",
+      "capabilities": ["data_cleaning", "robustness"],
+      "input": "Using dirty_sales.csv, how many rows have a negative quantity?",
+      "available_tools": ["query_csv"],
+      "expected_tools": ["query_csv"],
+      "expected_output": 1,
+      "assets": ["data/dirty_sales.csv"]
+    }
+  ]
+}

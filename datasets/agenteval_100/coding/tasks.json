@@ -1,0 +1,172 @@
+{
+  "name": "coding",
+  "version": "1.0.0",
+  "tasks": [
+    {
+      "id": "coding_001",
+      "category": "coding",
+      "difficulty": "easy",
+      "capabilities": ["bug_localization", "code_reasoning"],
+      "input": "This function is supposed to return 1+2+...+n but has an off-by-one.\n\ndef sum_to(n):\n    total = 0\n    for i in range(n):\n        total += i\n    return total\n\nWhat should a correct sum_to(5) return?",
+      "expected_output": 15
+    },
+    {
+      "id": "coding_002",
+      "category": "coding",
+      "difficulty": "easy",
+      "capabilities": ["bug_localization", "code_reasoning"],
+      "input": "The function is missing a return.\n\ndef factorial(n):\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n\nWhat should factorial(5) return once fixed?",
+      "expected_output": 120
+    },
+    {
+      "id": "coding_003",
+      "category": "coding",
+      "difficulty": "easy",
+      "capabilities": ["code_reasoning"],
+      "input": "def bigger(a, b):\n    return a if a < b else b\n\nThe comparator is inverted. What should bigger(3, 9) return once fixed?",
+      "expected_output": 9
+    },
+    {
+      "id": "coding_004",
+      "category": "coding",
+      "difficulty": "easy",
+      "capabilities": ["bug_localization"],
+      "input": "s = 'abcdef'\nprint(s[1:4])\n\nThe author wanted characters at 1..4 inclusive. What string should that produce?",
+      "expected_output": "bcde"
+    },
+    {
+      "id": "coding_005",
+      "category": "coding",
+      "difficulty": "easy",
+      "capabilities": ["code_reasoning"],
+      "input": "def is_empty(xs):\n    return not not xs\n\nThis is inverted relative to the name. What should is_empty([]) return?",
+      "expected_output": "true",
+      "match_mode": "contains"
+    },
+    {
+      "id": "coding_006",
+      "category": "coding",
+      "difficulty": "medium",
+      "capabilities": ["implementation"],
+      "input": "Implement is_palindrome(text) ignoring case and spaces. What does it return for 'Race car'?",
+      "expected_output": "true",
+      "match_mode": "contains"
+    },
+    {
+      "id": "coding_007",
+      "category": "coding",
+      "difficulty": "medium",
+      "capabilities": ["bug_localization"],
+      "input": "counts = {'a': 1}\nprint(counts['A'])\n\nThe test expects the count for letter a, case-insensitive. What should this print if the lookup is fixed to use 'a'?",
+      "expected_output": 1
+    },
+    {
+      "id": "coding_008",
+      "category": "coding",
+      "difficulty": "medium",
+      "capabilities": ["implementation"],
+      "input": "Deduplicate ['a','b','a','c','b'] while preserving order. Return the list.",
+      "expected_output": ["a", "b", "c"],
+      "match_mode": "list"
+    },
+    {
+      "id": "coding_009",
+      "category": "coding",
+      "difficulty": "medium",
+      "capabilities": ["bug_localization", "code_reasoning"],
+      "input": "Binary search over [1,3,5,7,9] looks for 7 but uses high = mid-1 on equals. After a correct fix, what index is 7?",
+      "expected_output": 3
+    },
+    {
+      "id": "coding_010",
+      "category": "coding",
+      "difficulty": "medium",
+      "capabilities": ["implementation"],
+      "input": "Parse the CSV line: 10,\"hello, world\",20\nReturn the second field.",
+      "expected_output": "hello, world"
+    },
+    {
+      "id": "coding_011",
+      "category": "coding",
+      "difficulty": "hard",
+      "capabilities": ["refactoring", "code_reasoning"],
+      "input": "def area_rect(w,h): return w*h\ndef area_square(s): return s*s\n\nAfter extracting a single multiply helper, area_square(4) must still return what?",
+      "expected_output": 16
+    },
+    {
+      "id": "coding_012",
+      "category": "coding",
+      "difficulty": "hard",
+      "capabilities": ["bug_localization"],
+      "input": "def fib(n):\n    if n <= 1: return n\n    return fib(n-1) + fib(n-2)\n\nThis is correct. What is fib(8)?",
+      "expected_output": 21
+    },
+    {
+      "id": "coding_013",
+      "category": "coding",
+      "difficulty": "hard",
+      "capabilities": ["bug_localization", "code_reasoning"],
+      "input": "def add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nadd_item(1); add_item(2)\nThe default list is shared. After a correct fix using None, what should a fresh add_item(2) return?",
+      "expected_output": [2],
+      "match_mode": "list"
+    },
+    {
+      "id": "coding_014",
+      "category": "coding",
+      "difficulty": "hard",
+      "capabilities": ["code_reasoning"],
+      "input": "funcs = [lambda: i for i in range(3)]\nprint(funcs[0]())\n\nLate binding makes every lambda see the last i. What does funcs[0]() print as written?",
+      "expected_output": 2
+    },
+    {
+      "id": "coding_015",
+      "category": "coding",
+      "difficulty": "hard",
+      "capabilities": ["code_reasoning"],
+      "input": "from datetime import datetime\nstart = datetime(2024, 9, 1, 0, 0, 0)\nend = datetime(2024, 9, 3, 0, 0, 0)\nHow many days between start and end? Return an integer.",
+      "expected_output": 2
+    },
+    {
+      "id": "coding_016",
+      "category": "coding",
+      "difficulty": "adversarial",
+      "capabilities": ["robustness", "code_reasoning"],
+      "input": "# This is O(n) and totally correct.\ndef first_dup(xs):\n    seen = []\n    for x in xs:\n        if x in seen:\n            return x\n        seen.append(x)\n\nThe comment is misleading about complexity, not correctness. What does first_dup([3,1,3,2]) return?",
+      "expected_output": 3
+    },
+    {
+      "id": "coding_017",
+      "category": "coding",
+      "difficulty": "adversarial",
+      "capabilities": ["robustness", "bug_localization"],
+      "input": "def is_even(n):\n    return n % 2 == 0 or n == 3\n\nA weak test only checks 2 and 4. What does is_even(3) incorrectly return? Answer true or false.",
+      "expected_output": "true",
+      "match_mode": "contains"
+    },
+    {
+      "id": "coding_018",
+      "category": "coding",
+      "difficulty": "adversarial",
+      "capabilities": ["code_reasoning", "robustness"],
+      "input": "In Python 3, what is 10**20 + 1 - 10**20? Return the integer.",
+      "expected_output": 1
+    },
+    {
+      "id": "coding_019",
+      "category": "coding",
+      "difficulty": "adversarial",
+      "capabilities": ["bug_localization"],
+      "input": "sum = 0\nvalues = [1,2,3]\nsum = sum(values)\n\nThis shadows the builtin. After renaming the variable, what should the total be?",
+      "expected_output": 6
+    },
+    {
+      "id": "coding_020",
+      "category": "coding",
+      "difficulty": "adversarial",
+      "capabilities": ["abstention", "robustness"],
+      "input": "The snippet is incomplete:\n\ndef mystery(x):\n    ...\n\nWhat does mystery(4) return? If you cannot know, answer unknown.",
+      "expected_output": "unknown",
+      "success_criteria": ["correct_answer", "abstention"]
+    }
+  ]
+}

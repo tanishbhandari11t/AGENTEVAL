@@ -1,0 +1,43 @@
+{
+  "name": "sample",
+  "description": "Tiny smoke-test dataset for AGENTEVAL v0.1.",
+  "version": "0.1",
+  "tasks": [
+    {
+      "id": "qa_001",
+      "input": "What is the capital of France?",
+      "expected_output": "Paris",
+      "metadata": {"category": "general_qa", "difficulty": "easy"}
+    },
+    {
+      "id": "qa_002",
+      "input": "What is the largest planet in the solar system?",
+      "expected_output": "Jupiter",
+      "metadata": {"category": "general_qa", "difficulty": "easy"}
+    },
+    {
+      "id": "tool_001",
+      "input": "What is 17 * 24?",
+      "expected_output": "408",
+      "tools": ["calculator"],
+      "expected_trajectory": ["calculator"],
+      "metadata": {"category": "tool_use", "difficulty": "easy"}
+    },
+    {
+      "id": "tool_002",
+      "input": "Compute (84 / 4) + 11",
+      "expected_output": "32",
+      "tools": ["calculator"],
+      "expected_trajectory": ["calculator"],
+      "metadata": {"category": "tool_use", "difficulty": "easy"}
+    },
+    {
+      "id": "rag_001",
+      "input": "When did the product launch?",
+      "expected_output": "2024",
+      "evidence": "The product launched in 2024.",
+      "match_mode": "contains",
+      "metadata": {"category": "rag", "difficulty": "easy"}
+    }
+  ]
+}

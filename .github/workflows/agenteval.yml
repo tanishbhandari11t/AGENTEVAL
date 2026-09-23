@@ -1,0 +1,60 @@
+name: AGENTEVAL
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install AGENTEVAL
+        run: pip install -e ".[dev]"
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Verify install path
+        run: python scripts/verify_install.py
+
+      - name: Baseline evaluation
+        run: |
+          python -m agenteval run \
+            --agent examples.gold_agent:agent \
+            --dataset sample \
+            --trials 1 \
+            --output .agenteval/results/ci_baseline.json \
+            --store .agenteval/runs.db
+
+      - name: Current evaluation
+        run: |
+          python -m agenteval run \
+            --agent examples.gold_agent:agent \
+            --dataset sample \
+            --trials 1 \
+            --output .agenteval/results/ci_current.json \
+            --store .agenteval/runs.db
+
+      - name: Compare (no regression expected)
+        run: |
+          python -m agenteval compare \
+            .agenteval/results/ci_baseline.json \
+            .agenteval/results/ci_current.json \
+            --fail-on-regression
+
+      - name: Autopsy
+        run: |
+          python -m agenteval autopsy .agenteval/results/ci_current.json
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: agenteval-results
+          path: .agenteval/results/

@@ -1,0 +1,11 @@
+order_id,product,category,revenue,quarter,returned
+e1,Widget,home,200,Q1,false
+e2,Gadget,elec,500,Q3,false
+e3,Gizmo,home,180,Q3,true
+e4,Lamp,home,160,Q3,false
+e5,Widget,home,400,Q3,false
+e6,Gadget,elec,150,Q1,false
+e7,Gadget,elec,500,Q3,false
+e8,Gizmo,home,105,Q3,false
+e9,Lamp,home,80,Q4,true
+e10,Widget,home,120,Q4,false

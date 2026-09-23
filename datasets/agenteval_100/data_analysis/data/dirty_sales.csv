@@ -1,0 +1,8 @@
+product,date,quantity,unit_price,region
+Widget,2024/1/15,10,20,west
+Widget,,5,20,east
+Gadget,2024-08-12,,50,west
+Gadget,not-a-date,3,50,north
+Gizmo,2024-09-20,12,15,east
+Gizmo,2024-09-20,12,15,east
+Lamp,2024-07-18,-2,80,east

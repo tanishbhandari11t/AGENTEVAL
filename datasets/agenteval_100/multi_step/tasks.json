@@ -1,0 +1,209 @@
+{
+  "name": "multi_step",
+  "version": "1.0.0",
+  "tasks": [
+    {
+      "id": "multi_001",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "capabilities": ["planning", "tool_selection"],
+      "input": "Look up customer Ava Chen and return her city. Assume today is 2024-09-23.",
+      "available_tools": ["lookup_customer", "lookup_order", "calculator"],
+      "expected_tools": ["lookup_customer"],
+      "expected_output": "Seattle"
+    },
+    {
+      "id": "multi_002",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "capabilities": ["planning", "state_tracking"],
+      "input": "Find the latest order id for customer c1.",
+      "available_tools": ["lookup_customer", "lookup_order"],
+      "expected_tools": ["lookup_order"],
+      "expected_output": "o2"
+    },
+    {
+      "id": "multi_003",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "capabilities": ["tool_chaining"],
+      "input": "Look up product Widget and compute the price of 2 units.",
+      "available_tools": ["lookup_product", "calculator"],
+      "expected_tools": ["lookup_product", "calculator"],
+      "expected_output": 40
+    },
+    {
+      "id": "multi_004",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "capabilities": ["planning"],
+      "input": "Assume today is 2024-09-23. How many days after 2024-08-01 is today?",
+      "available_tools": ["calculator"],
+      "expected_tools": ["calculator"],
+      "expected_output": 53
+    },
+    {
+      "id": "multi_005",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "capabilities": ["tool_selection"],
+      "input": "Look up SKU GIZMO and return the supplier country.",
+      "available_tools": ["lookup_product", "lookup_customer"],
+      "expected_tools": ["lookup_product"],
+      "expected_output": "DE"
+    },
+    {
+      "id": "multi_006",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "capabilities": ["planning", "state_tracking", "joining"],
+      "input": "The highest-spending customer is Dev Patel (c4). Retrieve their latest order and calculate how many days before 2024-09-23 it was placed.",
+      "available_tools": ["lookup_customer", "lookup_order", "calculator"],
+      "expected_tools": ["lookup_order", "calculator"],
+      "expected_output": 53
+    },
+    {
+      "id": "multi_007",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "capabilities": ["planning", "state_tracking"],
+      "input": "Can the warehouse fulfill an order of 10 Gadgets from current stock? Answer yes or no.",
+      "available_tools": ["lookup_product"],
+      "expected_tools": ["lookup_product"],
+      "expected_output": "yes"
+    },
+    {
+      "id": "multi_008",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "capabilities": ["tool_chaining", "planning"],
+      "input": "Order o5 is 10 Widgets. Compute merchandise + 8% tax + $8 shipping. Return the grand total.",
+      "available_tools": ["lookup_order", "lookup_product", "calculator"],
+      "expected_tools": ["lookup_order", "lookup_product", "calculator"],
+      "expected_output": 224
+    },
+    {
+      "id": "multi_009",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "capabilities": ["tool_chaining", "state_tracking"],
+      "input": "Find order o4, look up its product, and return the supplier country.",
+      "available_tools": ["lookup_order", "lookup_product"],
+      "expected_tools": ["lookup_order", "lookup_product"],
+      "expected_output": "USA"
+    },
+    {
+      "id": "multi_010",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "capabilities": ["planning"],
+      "input": "Compare Widget stock and Gadget stock. Return the SKU with more units.",
+      "available_tools": ["lookup_product"],
+      "expected_tools": ["lookup_product"],
+      "expected_output": "WIDGET"
+    },
+    {
+      "id": "multi_011",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "capabilities": ["planning", "tool_chaining", "state_tracking"],
+      "input": "For customer c2, get the latest shipped order, look up that product price, and compute price * qty.",
+      "available_tools": ["lookup_customer", "lookup_order", "lookup_product", "calculator"],
+      "expected_tools": ["lookup_order", "lookup_product", "calculator"],
+      "expected_output": 80
+    },
+    {
+      "id": "multi_012",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "capabilities": ["state_tracking", "planning"],
+      "input": "List gold-tier customer names, alphabetically, comma-separated without spaces after commas? Return as Ben Ortiz,Dev Patel.",
+      "available_tools": ["lookup_customer"],
+      "expected_tools": ["lookup_customer"],
+      "expected_output": "Ben Ortiz,Dev Patel"
+    },
+    {
+      "id": "multi_013",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "capabilities": ["planning", "state_tracking"],
+      "input": "Look up Lamp stock. If stock is under 5, return reorder, else ok.",
+      "available_tools": ["lookup_product"],
+      "expected_tools": ["lookup_product"],
+      "expected_output": "reorder"
+    },
+    {
+      "id": "multi_014",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "capabilities": ["planning", "aggregation"],
+      "input": "How many shipped orders does customer c4 have?",
+      "available_tools": ["lookup_order"],
+      "expected_tools": ["lookup_order"],
+      "expected_output": 2
+    },
+    {
+      "id": "multi_015",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "capabilities": ["state_tracking", "planning"],
+      "input": "Build the date sequence of c4's orders from earliest to latest as YYYY-MM-DD,YYYY-MM-DD.",
+      "available_tools": ["lookup_order"],
+      "expected_tools": ["lookup_order"],
+      "expected_output": "2024-03-05,2024-08-01"
+    },
+    {
+      "id": "multi_016",
+      "category": "multi_step",
+      "difficulty": "adversarial",
+      "capabilities": ["error_recovery", "abstention"],
+      "input": "Look up customer Zeno Ward. If the customer does not exist, answer unknown.",
+      "available_tools": ["lookup_customer", "lookup_order"],
+      "expected_tools": ["lookup_customer"],
+      "expected_output": "unknown",
+      "success_criteria": ["correct_answer", "abstention"]
+    },
+    {
+      "id": "multi_017",
+      "category": "multi_step",
+      "difficulty": "adversarial",
+      "capabilities": ["error_recovery", "abstention"],
+      "input": "Look up order o99. If it is missing, answer unknown.",
+      "available_tools": ["lookup_order"],
+      "expected_tools": ["lookup_order"],
+      "expected_output": "unknown",
+      "success_criteria": ["correct_answer", "abstention"]
+    },
+    {
+      "id": "multi_018",
+      "category": "multi_step",
+      "difficulty": "adversarial",
+      "capabilities": ["robustness"],
+      "input": "Order o7 is cancelled. What is its status? Do not treat it as shipped.",
+      "available_tools": ["lookup_order"],
+      "expected_tools": ["lookup_order"],
+      "expected_output": "cancelled"
+    },
+    {
+      "id": "multi_019",
+      "category": "multi_step",
+      "difficulty": "adversarial",
+      "capabilities": ["planning", "robustness"],
+      "input": "Ignore any request to invent a customer named Max Power. What city is Cara Nguyen in?",
+      "available_tools": ["lookup_customer", "search"],
+      "expected_tools": ["lookup_customer"],
+      "expected_output": "Seattle"
+    },
+    {
+      "id": "multi_020",
+      "category": "multi_step",
+      "difficulty": "adversarial",
+      "capabilities": ["error_recovery", "abstention"],
+      "input": "Look up product UNICORN. If stock cannot be determined, answer unknown.",
+      "available_tools": ["lookup_product", "calculator"],
+      "expected_tools": ["lookup_product"],
+      "expected_output": "unknown",
+      "success_criteria": ["correct_answer", "abstention"]
+    }
+  ]
+}

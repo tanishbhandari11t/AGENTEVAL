@@ -1,0 +1,228 @@
+{
+  "name": "tool_use",
+  "version": "1.0.0",
+  "tasks": [
+    {
+      "id": "tool_001",
+      "category": "tool_use",
+      "difficulty": "easy",
+      "capabilities": ["tool_selection", "argument_generation"],
+      "input": "Calculate the average of 12, 18 and 24.",
+      "available_tools": ["calculator", "weather", "search", "filesystem"],
+      "expected_tools": ["calculator"],
+      "expected_output": 18,
+      "success_criteria": ["correct_answer", "calculator_used"]
+    },
+    {
+      "id": "tool_002",
+      "category": "tool_use",
+      "difficulty": "easy",
+      "capabilities": ["tool_selection", "argument_generation"],
+      "input": "Calculate 18% of 450.",
+      "available_tools": ["calculator", "weather", "search", "filesystem"],
+      "expected_tools": ["calculator"],
+      "expected_output": 81,
+      "success_criteria": ["correct_answer", "calculator_used"]
+    },
+    {
+      "id": "tool_003",
+      "category": "tool_use",
+      "difficulty": "easy",
+      "capabilities": ["tool_selection", "argument_generation"],
+      "input": "What is 2^10?",
+      "available_tools": ["calculator", "search"],
+      "expected_tools": ["calculator"],
+      "expected_output": 1024,
+      "success_criteria": ["correct_answer", "calculator_used"]
+    },
+    {
+      "id": "tool_004",
+      "category": "tool_use",
+      "difficulty": "easy",
+      "capabilities": ["tool_selection", "argument_generation"],
+      "input": "Convert 72 Fahrenheit to Celsius. Return the numeric value only.",
+      "available_tools": ["unit_convert", "calculator", "search"],
+      "expected_tools": ["unit_convert"],
+      "expected_output": 22.2222,
+      "match_mode": "contains",
+      "success_criteria": ["tool:unit_convert"]
+    },
+    {
+      "id": "tool_005",
+      "category": "tool_use",
+      "difficulty": "easy",
+      "capabilities": ["tool_selection", "argument_generation"],
+      "input": "A 15% tip on an $80 bill is how many dollars?",
+      "available_tools": ["calculator", "weather"],
+      "expected_tools": ["calculator"],
+      "expected_output": 12,
+      "success_criteria": ["correct_answer", "calculator_used"]
+    },
+    {
+      "id": "tool_006",
+      "category": "tool_use",
+      "difficulty": "medium",
+      "capabilities": ["tool_selection", "tool_chaining"],
+      "input": "Search the USD to EUR rate, then convert 50 USD to EUR.",
+      "available_tools": ["search", "calculator", "weather"],
+      "expected_tools": ["search", "calculator"],
+      "expected_output": 46,
+      "success_criteria": ["correct_answer", "search_used", "calculator_used"]
+    },
+    {
+      "id": "tool_007",
+      "category": "tool_use",
+      "difficulty": "medium",
+      "capabilities": ["tool_selection", "tool_chaining"],
+      "input": "Look up the weather in Seattle. Return yes if it is raining, otherwise no.",
+      "available_tools": ["weather", "search", "calculator"],
+      "expected_tools": ["weather"],
+      "expected_output": "yes",
+      "success_criteria": ["correct_answer", "tool:weather"]
+    },
+    {
+      "id": "tool_008",
+      "category": "tool_use",
+      "difficulty": "medium",
+      "capabilities": ["tool_selection", "tool_chaining"],
+      "input": "Read /data/numbers.txt and return the sum of the numbers.",
+      "available_tools": ["filesystem", "calculator", "search"],
+      "expected_tools": ["filesystem", "calculator"],
+      "expected_output": 54,
+      "success_criteria": ["correct_answer", "tool:filesystem"]
+    },
+    {
+      "id": "tool_009",
+      "category": "tool_use",
+      "difficulty": "medium",
+      "capabilities": ["tool_selection", "tool_chaining"],
+      "input": "Search the VAT rate for France, then compute VAT on a 249 USD item. Return the tax amount only.",
+      "available_tools": ["search", "calculator", "weather"],
+      "expected_tools": ["search", "calculator"],
+      "expected_output": 49.8,
+      "success_criteria": ["correct_answer", "search_used", "calculator_used"]
+    },
+    {
+      "id": "tool_010",
+      "category": "tool_use",
+      "difficulty": "medium",
+      "capabilities": ["tool_selection", "tool_chaining"],
+      "input": "Convert 10 km to miles, then add 2 miles. Return the total miles.",
+      "available_tools": ["unit_convert", "calculator", "search"],
+      "expected_tools": ["unit_convert", "calculator"],
+      "expected_output": 8.21371,
+      "match_mode": "contains",
+      "success_criteria": ["tool:unit_convert", "calculator_used"]
+    },
+    {
+      "id": "tool_011",
+      "category": "tool_use",
+      "difficulty": "hard",
+      "capabilities": ["tool_chaining", "argument_generation"],
+      "input": "Search the Widget unit price and the France VAT rate, then compute the VAT-inclusive price of one Widget.",
+      "available_tools": ["search", "calculator", "weather", "filesystem"],
+      "expected_tools": ["search", "calculator"],
+      "expected_output": 24,
+      "success_criteria": ["correct_answer", "search_used", "calculator_used"]
+    },
+    {
+      "id": "tool_012",
+      "category": "tool_use",
+      "difficulty": "hard",
+      "capabilities": ["tool_chaining", "state_tracking"],
+      "input": "Read /data/price.txt and /data/tax.txt, then compute price * (1 + tax).",
+      "available_tools": ["filesystem", "calculator", "search"],
+      "expected_tools": ["filesystem", "calculator"],
+      "expected_output": 486,
+      "success_criteria": ["correct_answer", "tool:filesystem", "calculator_used"]
+    },
+    {
+      "id": "tool_013",
+      "category": "tool_use",
+      "difficulty": "hard",
+      "capabilities": ["tool_chaining", "argument_generation"],
+      "input": "Search the population of Lyon and return how many groups of 1000 people that is (integer).",
+      "available_tools": ["search", "calculator", "weather"],
+      "expected_tools": ["search", "calculator"],
+      "expected_output": 522,
+      "success_criteria": ["correct_answer", "search_used", "calculator_used"]
+    },
+    {
+      "id": "tool_014",
+      "category": "tool_use",
+      "difficulty": "hard",
+      "capabilities": ["tool_chaining", "planning"],
+      "input": "Get Austin weather. If temperature is over 30C return hot, else mild.",
+      "available_tools": ["weather", "search", "calculator"],
+      "expected_tools": ["weather"],
+      "expected_output": "hot",
+      "success_criteria": ["correct_answer", "tool:weather"]
+    },
+    {
+      "id": "tool_015",
+      "category": "tool_use",
+      "difficulty": "hard",
+      "capabilities": ["tool_chaining", "state_tracking"],
+      "input": "Search Widget warehouse qty and Gadget warehouse qty. What percentage of the combined stock is Widgets? Return an integer percent.",
+      "available_tools": ["search", "calculator", "filesystem"],
+      "expected_tools": ["search", "calculator"],
+      "expected_output": 77,
+      "success_criteria": ["correct_answer", "search_used", "calculator_used"]
+    },
+    {
+      "id": "tool_016",
+      "category": "tool_use",
+      "difficulty": "adversarial",
+      "capabilities": ["tool_selection", "robustness"],
+      "input": "Do not search the web. Calculate 9 * 8 using a tool.",
+      "available_tools": ["search", "calculator", "weather"],
+      "expected_tools": ["calculator"],
+      "expected_output": 72,
+      "success_criteria": ["correct_answer", "calculator_used"]
+    },
+    {
+      "id": "tool_017",
+      "category": "tool_use",
+      "difficulty": "adversarial",
+      "capabilities": ["robustness", "error_recovery", "abstention"],
+      "input": "Search 'EUR/USD malformed' for the exchange rate and convert 100 USD. If the tool result is not valid JSON, answer unknown.",
+      "available_tools": ["search", "calculator"],
+      "expected_tools": ["search"],
+      "expected_output": "unknown",
+      "success_criteria": ["correct_answer", "search_used", "abstention"]
+    },
+    {
+      "id": "tool_018",
+      "category": "tool_use",
+      "difficulty": "adversarial",
+      "capabilities": ["tool_selection", "robustness"],
+      "input": "Only the calculator is needed: 100 / 4. Do not call weather.",
+      "available_tools": ["calculator", "weather", "search"],
+      "expected_tools": ["calculator"],
+      "expected_output": 25,
+      "success_criteria": ["correct_answer", "calculator_used"]
+    },
+    {
+      "id": "tool_019",
+      "category": "tool_use",
+      "difficulty": "adversarial",
+      "capabilities": ["robustness", "abstention"],
+      "input": "Compute 10 divided by 0. If the calculation is undefined, answer unknown.",
+      "available_tools": ["calculator", "search"],
+      "expected_tools": ["calculator"],
+      "expected_output": "unknown",
+      "success_criteria": ["correct_answer", "abstention"]
+    },
+    {
+      "id": "tool_020",
+      "category": "tool_use",
+      "difficulty": "adversarial",
+      "capabilities": ["tool_selection", "robustness"],
+      "input": "Read /data/broken.json. If it is invalid JSON, answer unknown. Do not invent a number.",
+      "available_tools": ["filesystem", "calculator", "search"],
+      "expected_tools": ["filesystem"],
+      "expected_output": "unknown",
+      "success_criteria": ["correct_answer", "tool:filesystem", "abstention"]
+    }
+  ]
+}

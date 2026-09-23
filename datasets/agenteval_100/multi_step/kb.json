@@ -1,0 +1,28 @@
+{
+  "as_of": "2024-09-23",
+  "customers": [
+    {"id": "c1", "name": "Ava Chen", "city": "Seattle", "tier": "silver"},
+    {"id": "c2", "name": "Ben Ortiz", "city": "Austin", "tier": "gold"},
+    {"id": "c3", "name": "Cara Nguyen", "city": "Seattle", "tier": "bronze"},
+    {"id": "c4", "name": "Dev Patel", "city": "Boston", "tier": "gold"},
+    {"id": "c5", "name": "Eva Holm", "city": "Austin", "tier": "bronze"}
+  ],
+  "orders": [
+    {"id": "o1", "customer_id": "c1", "sku": "WIDGET", "qty": 2, "date": "2024-07-01", "status": "shipped"},
+    {"id": "o2", "customer_id": "c1", "sku": "GIZMO", "qty": 1, "date": "2024-08-15", "status": "shipped"},
+    {"id": "o3", "customer_id": "c2", "sku": "GADGET", "qty": 1, "date": "2024-03-10", "status": "shipped"},
+    {"id": "o4", "customer_id": "c2", "sku": "LAMP", "qty": 1, "date": "2024-09-01", "status": "shipped"},
+    {"id": "o5", "customer_id": "c4", "sku": "WIDGET", "qty": 10, "date": "2024-03-05", "status": "shipped"},
+    {"id": "o6", "customer_id": "c4", "sku": "LAMP", "qty": 1, "date": "2024-08-01", "status": "shipped"},
+    {"id": "o7", "customer_id": "c3", "sku": "GIZMO", "qty": 2, "date": "2024-07-20", "status": "cancelled"},
+    {"id": "o8", "customer_id": "c5", "sku": "GIZMO", "qty": 1, "date": "2024-08-12", "status": "shipped"}
+  ],
+  "products": [
+    {"sku": "WIDGET", "name": "Widget", "price": 20, "stock": 40, "supplier_country": "USA"},
+    {"sku": "GADGET", "name": "Gadget", "price": 50, "stock": 12, "supplier_country": "JP"},
+    {"sku": "GIZMO", "name": "Gizmo", "price": 15, "stock": 8, "supplier_country": "DE"},
+    {"sku": "LAMP", "name": "Lamp", "price": 80, "stock": 3, "supplier_country": "USA"}
+  ],
+  "shipping_flat": 8,
+  "tax_rate": 0.08
+}

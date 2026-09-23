@@ -1,0 +1,9 @@
+{
+  "name": "agenteval-100",
+  "version": "1.0.0",
+  "description": "Capability-tagged, deterministically scored benchmark: 20 tasks each for tool use, RAG, coding, data analysis, and multi-step workflows.",
+  "splits": ["tool_use", "rag", "coding", "data_analysis", "multi_step"],
+  "difficulty": ["easy", "medium", "hard", "adversarial"],
+  "per_split": 20,
+  "evaluation": "deterministic"
+}
