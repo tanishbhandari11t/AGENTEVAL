@@ -2,8 +2,8 @@
   "name": "agenteval",
   "displayName": "AGENTEVAL",
   "description": "Evaluate AI agents while you build them — benchmarks, traces, failure autopsy, and regression compare.",
-  "version": "0.4.0",
-  "publisher": "agenteval",
+  "version": "0.4.1",
+  "publisher": "tanishbhandari24",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -33,7 +33,11 @@
     "onStartupFinished"
   ],
   "main": "./out/extension.js",
-  "icon": "media/logo.jpg",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0B0B0B",
+    "theme": "dark"
+  },
   "contributes": {
     "viewsContainers": {
       "activitybar": [
