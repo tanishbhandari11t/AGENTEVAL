@@ -1,39 +1,45 @@
-# AGENTEVAL Extension
+# AGENTEVAL
 
-Evaluate AI agents while you build them.
+**Build agents. Evaluate agents. Understand failures. Prevent regressions.**
 
-The extension is a thin client over the Python evaluation engine. It does not
-reimplement evaluators — it discovers agents, starts runs, and shows results.
+AGENTEVAL is a thin IDE client over the [AGENTEVAL](https://github.com/tanishbhandari11t/AGENTEVAL) Python evaluation engine. It discovers agents in your workspace, runs benchmarks, shows traces and results, opens failure autopsy, and compares runs — without reimplementing evaluators in TypeScript.
 
-## Install (development)
+## Requirements
 
-1. Install the Python engine from the repo root:
+1. Python 3.11+ with the engine installed from the repo (or PyPI when available):
 
 ```bash
 pip install -e ".[dev]"
 ```
 
-2. Open `extension/` in VS Code / Cursor / Antigravity and press F5
-   (Extension Development Host), or:
+2. On Windows, set **AGENTEVAL: Python Path** to `py` if needed (default).
 
-```bash
-cd extension
-npm install
-npm run compile
+The sidebar talks to `python -m agenteval serve` on `http://127.0.0.1:8765` (auto-started when enabled).
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| **AGENTEVAL: Discover Agents** | Find agent entrypoints in the workspace |
+| **AGENTEVAL: Evaluate Current Agent** | Run evaluation for the selected / current agent |
+| **AGENTEVAL: Run Evaluation** | Start a benchmark run |
+| **AGENTEVAL: Compare Runs** | Diff two experiment results |
+| **AGENTEVAL: Failure Autopsy** | Observed → evidence → likely failure category |
+| **AGENTEVAL: Init Config** | Create `.agenteval/config.yaml` |
+| **AGENTEVAL: Start Local API** | Start the local JSON API manually |
+
+## Workflow
+
+```
+Open project → Discover → Select agent → Evaluate → Results → Autopsy → Compare
 ```
 
-3. Commands:
+## Links
 
-- `AGENTEVAL: Discover Agents`
-- `AGENTEVAL: Run Evaluation`
-- `AGENTEVAL: Compare Runs`
-- `AGENTEVAL: Failure Autopsy`
-- `AGENTEVAL: Evaluate Current Agent`
-- `AGENTEVAL: Init Config`
+- [GitHub](https://github.com/tanishbhandari11t/AGENTEVAL)
+- [Docs](https://github.com/tanishbhandari11t/AGENTEVAL/tree/main/docs)
+- [Changelog](https://github.com/tanishbhandari11t/AGENTEVAL/blob/main/CHANGELOG.md)
 
-The sidebar talks to `python -m agenteval serve` on `http://127.0.0.1:8765`.
+## License
 
-## Icon
-
-Use `../assets/logo.jpg` as the marketplace icon (export a square PNG to
-`media/icon.png` before publishing).
+MIT

@@ -2,7 +2,7 @@
   "name": "agenteval",
   "displayName": "AGENTEVAL",
   "description": "Evaluate AI agents while you build them — benchmarks, traces, failure autopsy, and regression compare.",
-  "version": "0.4.1",
+  "version": "0.4.3",
   "publisher": "tanishbhandari24",
   "license": "MIT",
   "repository": {
