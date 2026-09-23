@@ -45,3 +45,5 @@ dashboard/.next/
 extension/node_modules/
 extension/out/
 
+
+extension/*.vsix

@@ -4,6 +4,15 @@
   "description": "Evaluate AI agents while you build them — benchmarks, traces, failure autopsy, and regression compare.",
   "version": "0.4.0",
   "publisher": "agenteval",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tanishbhandari11t/AGENTEVAL.git"
+  },
+  "homepage": "https://github.com/tanishbhandari11t/AGENTEVAL",
+  "bugs": {
+    "url": "https://github.com/tanishbhandari11t/AGENTEVAL/issues"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
