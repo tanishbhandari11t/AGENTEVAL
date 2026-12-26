@@ -2,7 +2,7 @@
   "name": "agenteval",
   "displayName": "AGENTEVAL",
   "description": "Evaluate AI agents while you build them — benchmarks, traces, failure autopsy, and regression compare.",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "publisher": "tanishbhandari24",
   "license": "MIT",
   "repository": {
@@ -85,6 +85,14 @@
       {
         "command": "agenteval.evaluateCurrent",
         "title": "AGENTEVAL: Evaluate Current Agent"
+      },
+      {
+        "command": "agenteval.installEngine",
+        "title": "AGENTEVAL: Install Engine"
+      },
+      {
+        "command": "agenteval.newDataset",
+        "title": "AGENTEVAL: New Custom Dataset"
       }
     ],
     "menus": {

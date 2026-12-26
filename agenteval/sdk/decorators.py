@@ -10,6 +10,7 @@ from collections.abc import Callable
 from typing import Any
 
 from agenteval.core.trace import StepType, get_current_trace
+from agenteval.inject import maybe_inject
 
 
 def _safe(value: Any, *, max_len: int = 4000) -> Any:
@@ -73,6 +74,10 @@ def _usage_from_response(value: Any) -> tuple[int, int, int, str | None]:
     return total, input_tokens, output_tokens, model
 
 
+def _maybe_inject(tool_name: str) -> tuple[str, Any] | None:
+    return maybe_inject(tool_name)
+
+
 def _wrap(fn: Callable[..., Any], *, event: str, name: str | None) -> Callable[..., Any]:
     label = name or fn.__name__
 
@@ -123,11 +128,26 @@ def _wrap(fn: Callable[..., Any], *, event: str, name: str | None) -> Callable[.
             latency_ms=latency_ms,
         )
 
+    def _apply_injection(
+        started: float,
+        injected: tuple[str, Any],
+        args: tuple[Any, ...],
+        kwargs: dict[str, Any],
+    ) -> Any:
+        _mode, payload = injected
+        if isinstance(payload, BaseException):
+            _record_error(started, payload)
+            raise payload
+        return _record_success(started, payload, args, kwargs)
+
     if asyncio.iscoroutinefunction(fn):
 
         @functools.wraps(fn)
         async def async_wrapper(*args: Any, **kwargs: Any) -> Any:
             started = _record_start(args, kwargs)
+            injected = _maybe_inject(label) if event == "tool" else None
+            if injected is not None:
+                return _apply_injection(started, injected, args, kwargs)
             try:
                 value = await fn(*args, **kwargs)
             except Exception as exc:
@@ -140,6 +160,9 @@ def _wrap(fn: Callable[..., Any], *, event: str, name: str | None) -> Callable[.
     @functools.wraps(fn)
     def sync_wrapper(*args: Any, **kwargs: Any) -> Any:
         started = _record_start(args, kwargs)
+        injected = _maybe_inject(label) if event == "tool" else None
+        if injected is not None:
+            return _apply_injection(started, injected, args, kwargs)
         try:
             value = fn(*args, **kwargs)
         except Exception as exc:

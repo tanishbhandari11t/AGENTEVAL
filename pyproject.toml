@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agenteval"
-version = "0.4.0"
+version = "0.5.0"
 description = "Open-source evaluation and observability infrastructure for AI agents."
 readme = "README.md"
 license = "MIT"
@@ -19,9 +19,10 @@ keywords = [
     "llm",
     "observability",
     "tracing",
+    "mcp",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3.11",
@@ -38,6 +39,8 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
+    "build>=1.2",
+    "twine>=5.0",
 ]
 yaml = [
     "pyyaml>=6.0",
@@ -51,14 +54,29 @@ all = [
 agenteval = "agenteval.cli.main:app"
 
 [project.urls]
-Homepage = "https://github.com/agenteval/agenteval"
-Documentation = "https://github.com/agenteval/agenteval#readme"
+Homepage = "https://github.com/tanishbhandari11t/AGENTEVAL"
+Documentation = "https://github.com/tanishbhandari11t/AGENTEVAL#readme"
+Repository = "https://github.com/tanishbhandari11t/AGENTEVAL"
+Issues = "https://github.com/tanishbhandari11t/AGENTEVAL/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["agenteval"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"datasets" = "agenteval/datasets/bundled"
 "agenteval/datasets/builtin/sample.json" = "agenteval/datasets/builtin/sample.json"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "agenteval",
+    "datasets",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

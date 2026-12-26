@@ -16,6 +16,7 @@ class AgentConfig(BaseModel):
     method: str = "POST"
     request_template: dict[str, Any] = Field(default_factory=lambda: {"task": "{{task}}"})
     answer_path: str = "answer"
+    mcp_tool: str | None = None
 
 
 class BenchmarkConfig(BaseModel):
@@ -31,6 +32,9 @@ class BenchmarkConfig(BaseModel):
             "cost",
         ]
     )
+    inject: list[str] = Field(default_factory=list)
+    inject_rate: float = 1.0
+    robustness: list[str] = Field(default_factory=list)
 
 
 class RegressionConfig(BaseModel):

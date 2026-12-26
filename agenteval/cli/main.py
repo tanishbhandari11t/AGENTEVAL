@@ -18,9 +18,12 @@ from agenteval.adapters import resolve_agent
 from agenteval.analysis.autopsy import autopsy
 from agenteval.cli.report import render_autopsy, render_comparison, render_run
 from agenteval.config import AgentEvalConfig
+from agenteval.datasets.custom import create_dataset, list_datasets
 from agenteval.discovery import discover
 from agenteval.evaluators.registry import DEFAULT_EVALUATORS
+from agenteval.inject import InjectPolicy, parse_inject
 from agenteval.metrics.compare import compare_runs
+from agenteval.robustness import parse_robustness
 from agenteval.runner.executor import BenchmarkRunner
 from agenteval.storage.sqlite import SQLiteStore
 
@@ -103,7 +106,7 @@ def run(
         Optional[str],
         typer.Option("--dataset", "-d", help="Builtin name or JSON path"),
     ] = None,
-    adapter: Annotated[Optional[str], typer.Option("--adapter", help="python|langgraph|http|openai|anthropic")] = None,
+    adapter: Annotated[Optional[str], typer.Option("--adapter", help="python|langgraph|http|openai|anthropic|mcp")] = None,
     evaluators: Annotated[
         Optional[str],
         typer.Option("--evaluators", "-e", help="Comma-separated evaluator names"),
@@ -113,6 +116,9 @@ def run(
     trials: Annotated[int, typer.Option("--trials", help="Repeat full dataset this many times")] = 1,
     repeats: Annotated[int | None, typer.Option("--repeats", help="Alias for --trials")] = None,
     config: Annotated[Path | None, typer.Option("--config", help="Path to config.yaml")] = None,
+    inject: Annotated[Optional[str], typer.Option("--inject", help="Fault modes: error,timeout,malformed,empty,delay")] = None,
+    inject_rate: Annotated[float, typer.Option("--inject-rate", help="Fraction of tool calls to corrupt")] = 1.0,
+    robustness: Annotated[Optional[str], typer.Option("--robustness", help="paraphrase,noise,case or 'all'")] = None,
 ) -> None:
     """Run an agent against a dataset and print a scorecard."""
     cfg = AgentEvalConfig.load(config)
@@ -126,6 +132,13 @@ def run(
     n_trials = repeats if repeats is not None else (trials if trials > 1 else cfg.benchmark.trials)
     persist = _default_store(store)
     runner = BenchmarkRunner(evaluators=names, persist=persist)
+    inject_modes = parse_inject(inject) if inject else list(cfg.benchmark.inject)
+    inject_policy = (
+        InjectPolicy(modes=inject_modes, rate=inject_rate if inject else cfg.benchmark.inject_rate)
+        if inject_modes
+        else None
+    )
+    robustness_kinds = parse_robustness(robustness) if robustness else list(cfg.benchmark.robustness)
 
     console.print("\n[bold]AGENTEVAL[/bold]")
     console.print(
@@ -150,6 +163,8 @@ def run(
                 ds,
                 trials=max(1, n_trials),
                 on_progress=on_progress,
+                inject=inject_policy,
+                robustness=robustness_kinds or None,
             )
         )
 
@@ -260,5 +275,34 @@ def list_runs(
             row["agent_name"],
             row["dataset"],
             f"{rate * 100:.1f}%" if rate is not None else "n/a",
+        )
+    console.print(table)
+
+
+@app.command("new-dataset")
+def new_dataset(
+    name: Annotated[str, typer.Argument(help="Dataset slug, e.g. my-agent-tasks")],
+) -> None:
+    """Create a custom JSONL dataset under .agenteval/datasets/."""
+    path = create_dataset(name)
+    console.print(f"[green]Created[/green] {path}")
+    console.print(f"Edit {path / 'tasks.jsonl'} then run with --dataset {path.name}")
+
+
+@app.command("datasets")
+def datasets_cmd() -> None:
+    """List builtin and local custom datasets."""
+    rows = list_datasets()
+    table = Table(title="Datasets")
+    table.add_column("Name")
+    table.add_column("Source")
+    table.add_column("Tasks", justify="right")
+    table.add_column("Version")
+    for row in rows:
+        table.add_row(
+            str(row.get("name")),
+            str(row.get("source")),
+            "—" if row.get("tasks") is None else str(row.get("tasks")),
+            str(row.get("version") or "—"),
         )
     console.print(table)

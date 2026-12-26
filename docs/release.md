@@ -1,23 +1,18 @@
-# Release checklist — AGENTEVAL v0.4.0
+# Release checklist — AGENTEVAL v0.5.0
 
-## Preflight (already green in this tree)
+## Preflight
 
-- [x] `pytest` ≥ 50 (54 passed)
+- [x] `pytest` green including `tests/test_v05.py`
 - [x] `python scripts/verify_install.py`
-- [x] Gold vs weak on AgentEval-100 (100% vs 0%)
-- [x] Compare + autopsy
-- [x] Stochastic trials show bootstrap CI
-- [x] Extension `npm run compile`
-- [x] Version `0.4.0` (package + extension)
-- [x] Docs: architecture, benchmark, evaluation, metrics, failure taxonomy, reproducibility, demo
+- [x] Wheel contains AgentEval-100 (`agenteval/datasets/bundled`)
+- [x] Extension `npm run compile` and `vsce package` at `0.5.0`
+- [x] Open VSX `tanishbhandari24.agenteval` 0.5.0
 
-## You still do (publish surface)
+## Still open
 
-1. Record demo → `assets/demo.mp4` ([script](demo.md))
-2. Capture screenshot → `assets/screenshot-results.png`
-3. `git tag v0.4.0` and GitHub Release with CHANGELOG notes
-4. Make the repo public (if not already)
-5. Post showcase (LinkedIn / X) with README tagline + demo link
+- PyPI `agenteval` upload
+- VS Code Marketplace publish
+- Git tag `v0.5.0` and GitHub Release with CHANGELOG notes
 
 ## Local publish smoke
 
@@ -26,4 +21,5 @@ pip install -e ".[dev]"
 python scripts/verify_install.py
 pytest -q
 python -m agenteval run --agent examples.gold_agent:agent --dataset sample
+python -m agenteval run --adapter mcp --agent "py -3 examples/mcp_agent.py" --dataset sample
 ```

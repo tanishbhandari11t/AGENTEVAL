@@ -10,6 +10,7 @@ from agenteval.core.task import Task
 from agenteval.datasets.schema import Dataset
 
 PACKAGE_DATASETS = Path(__file__).resolve().parent / "builtin"
+BUNDLED_DATASETS = Path(__file__).resolve().parent / "bundled"
 REPO_DATASETS = Path(__file__).resolve().parents[2] / "datasets"
 
 BENCHMARK_ALIASES = {
@@ -22,13 +23,27 @@ SPLIT_NAMES = ("tool_use", "rag", "coding", "data_analysis", "multi_step")
 
 
 def _search_roots() -> list[Path]:
-    return [PACKAGE_DATASETS, REPO_DATASETS, Path.cwd() / "datasets"]
+    cwd = Path.cwd()
+    return [
+        PACKAGE_DATASETS,
+        BUNDLED_DATASETS,
+        REPO_DATASETS,
+        cwd / "datasets",
+        cwd / ".agenteval" / "datasets",
+    ]
 
 
 def resolve_dataset_path(name_or_path: str) -> Path:
     candidate = Path(name_or_path)
-    if candidate.is_file() or (candidate.is_dir() and (candidate / "manifest.json").is_file()):
+    if candidate.is_file():
         return candidate
+    if candidate.is_dir():
+        for filename in ("tasks.jsonl", "tasks.json"):
+            nested = candidate / filename
+            if nested.is_file():
+                return nested
+        if (candidate / "manifest.json").is_file():
+            return candidate
 
     stem = BENCHMARK_ALIASES.get(name_or_path, name_or_path.replace("-", "_"))
     search_names = [stem, name_or_path, stem.replace("_", "-")]
@@ -36,16 +51,28 @@ def resolve_dataset_path(name_or_path: str) -> Path:
     for root in _search_roots():
         for name in search_names:
             directory = root / name
-            if directory.is_dir() and (directory / "manifest.json").is_file():
-                return directory
+            if directory.is_dir():
+                for filename in ("tasks.jsonl", "tasks.json"):
+                    nested = directory / filename
+                    if nested.is_file():
+                        return nested
+                if (directory / "manifest.json").is_file():
+                    return directory
             if name in SPLIT_NAMES:
                 split = root / "agenteval_100" / name / "tasks.json"
                 if split.is_file():
                     return split
+            custom_dir = root / name
+            if custom_dir.is_dir():
+                for filename in ("tasks.jsonl", "tasks.json"):
+                    custom_file = custom_dir / filename
+                    if custom_file.is_file():
+                        return custom_file
             for filename in (
                 f"{name}.json",
                 f"{name}.jsonl",
                 Path(name) / "tasks.json",
+                Path(name) / "tasks.jsonl",
             ):
                 path = root / filename
                 if path.is_file():
@@ -73,7 +100,27 @@ def _load_json(path: Path) -> Any:
 
 def _load_benchmark_dir(path: Path) -> Dataset:
     manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
-    splits = manifest.get("splits", SPLIT_NAMES)
+    tasks_file = manifest.get("tasks_file")
+    if tasks_file:
+        task_path = path / str(tasks_file)
+        raw = _load_json(task_path)
+        return _parse_payload(
+            raw if isinstance(raw, dict) else {"name": manifest.get("name", path.name), "tasks": raw, "version": manifest.get("version", "0.1")},
+            default_name=manifest.get("name", path.name),
+            version=str(manifest.get("version", "0.1")),
+        )
+    splits = manifest.get("splits")
+    if not splits:
+        for filename in ("tasks.jsonl", "tasks.json"):
+            task_path = path / filename
+            if task_path.is_file():
+                raw = _load_json(task_path)
+                return _parse_payload(
+                    raw,
+                    default_name=manifest.get("name", path.name),
+                    version=str(manifest.get("version", "0.1")),
+                )
+        splits = SPLIT_NAMES
     tasks: list[Task] = []
     for split in splits:
         split_path = path / split / "tasks.json"
@@ -127,4 +174,7 @@ def benchmark_root() -> Path:
         candidate = root / "agenteval_100"
         if candidate.is_dir():
             return candidate
+        nested = root / "agenteval_100"
+        if nested.is_dir():
+            return nested
     raise FileNotFoundError("AgentEval-100 assets not found.")

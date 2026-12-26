@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import { AgentEvalApi } from "./api";
 import { SidebarProvider } from "./sidebar";
-import { ensureServer } from "./server";
+import { ensureServer, installEngine } from "./server";
 
 let api: AgentEvalApi;
 
@@ -108,6 +108,24 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand("agenteval.serve", async () => {
       await ensureServer(context, true);
       vscode.window.showInformationMessage("AGENTEVAL API started.");
+    })
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand("agenteval.installEngine", async () => {
+      await installEngine();
+    })
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand("agenteval.newDataset", async () => {
+      const name = await vscode.window.showInputBox({
+        title: "Custom dataset name",
+        placeHolder: "my-agent-tasks",
+      });
+      if (!name) return;
+      const created = await api.createDataset(name);
+      vscode.window.showInformationMessage(`Created dataset ${created.name}`);
     })
   );
 

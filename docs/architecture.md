@@ -15,10 +15,11 @@ Agent  →  Adapter  →  Benchmark  →  Trace  →  Evaluators  →  Metrics
 | Layer | Role |
 |---|---|
 | **Core** | `Agent`, `Task`, `Trace`, decorators (`@trace_tool`, `@trace_llm`) |
-| **Adapters** | Python callable, LangGraph, HTTP, OpenAI, Anthropic |
-| **Benchmark** | AgentEval-100 + smaller fixtures (`sample`, category splits) |
+| **Adapters** | Python callable, LangGraph, HTTP, OpenAI, Anthropic, MCP stdio |
+| **Benchmark** | AgentEval-100 + custom JSONL datasets + robustness perturbations |
+| **Stress** | Fault injection on `@trace_tool` (`error` / `timeout` / `malformed` / `empty` / `delay`) |
 | **Evaluators** | Deterministic first; optional LLM judge with calibration hooks |
-| **Runner** | Trials, bootstrap CIs, experiment metadata |
+| **Runner** | Trials, bootstrap CIs, experiment metadata, inject + robustness config |
 | **Analysis** | Autopsy (Observed → Evidence → Inference), compare |
 | **Storage** | `.agenteval/runs.db` + JSON result files |
 | **CLI / serve** | Human + IDE clients over the same engine |

@@ -76,10 +76,25 @@ export class AgentEvalApi {
     adapter?: string;
     dataset?: string;
     trials?: number;
+    inject?: string;
+    robustness?: string;
   }) {
     return this.request<Record<string, unknown>>("/run", {
       method: "POST",
       body: JSON.stringify(body),
+    });
+  }
+
+  listDatasets() {
+    return this.request<{ datasets: Array<{ name: string; source: string; tasks?: number }> }>(
+      "/datasets"
+    );
+  }
+
+  createDataset(name: string) {
+    return this.request<{ path: string; name: string }>("/datasets", {
+      method: "POST",
+      body: JSON.stringify({ name }),
     });
   }
 }

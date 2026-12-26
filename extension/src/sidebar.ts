@@ -70,15 +70,39 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
         cancellable: false,
       },
       async () => {
+        let datasetNames = ["agenteval-100", "sample", "tool_use", "rag", "coding"];
+        try {
+          const listed = await this.api.listDatasets();
+          const names = listed.datasets.map((item) => item.name).filter(Boolean);
+          if (names.length) datasetNames = names;
+        } catch {
+          /* keep builtins if the API is not up yet */
+        }
+        const dataset =
+          (await vscode.window.showQuickPick(datasetNames, { title: "Dataset" })) ||
+          "agenteval-100";
+        const mode =
+          (await vscode.window.showQuickPick(
+            [
+              { label: "Normal", inject: "", robustness: "" },
+              { label: "Fault injection (tool error)", inject: "error", robustness: "" },
+              { label: "Robustness (paraphrase + noise)", inject: "", robustness: "paraphrase,noise" },
+            ],
+            { title: "Evaluation mode" }
+          )) || { label: "Normal", inject: "", robustness: "" };
         const body: {
           agent?: string;
           adapter?: string;
           dataset?: string;
           trials?: number;
+          inject?: string;
+          robustness?: string;
         } = {
-          dataset: "agenteval-100",
+          dataset,
           trials: 1,
         };
+        if (mode.inject) body.inject = mode.inject;
+        if (mode.robustness) body.robustness = mode.robustness;
         if (this.agent) {
           body.agent = this.agent.entrypoint;
           body.adapter = this.agent.adapter;
@@ -157,7 +181,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
   </div>
   <div class="card">
     <div class="muted">BENCHMARK</div>
-    <div>AgentEval-100</div>
+    <div>AgentEval-100 / custom / inject</div>
   </div>
   <button id="discover">Connect Agent</button>
   <button id="run">Run Evaluation</button>

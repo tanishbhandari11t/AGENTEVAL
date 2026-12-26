@@ -23,6 +23,8 @@ def evaluate(
     repeats: int | None = None,
     trials: int | None = None,
     store: str | None = None,
+    inject: Any = None,
+    robustness: Any = None,
 ) -> RunResult:
     """Evaluate an agent on a dataset and return a printable :class:`RunResult`.
 
@@ -41,6 +43,8 @@ def evaluate(
                 repeats=repeats,
                 trials=trials,
                 store=store,
+                inject=inject,
+                robustness=robustness,
             )
         )
     raise RuntimeError("evaluate() cannot be called from a running event loop; use evaluate_async().")
@@ -54,6 +58,8 @@ async def evaluate_async(
     repeats: int | None = None,
     trials: int | None = None,
     store: str | None = None,
+    inject: Any = None,
+    robustness: Any = None,
 ) -> RunResult:
     persist = SQLiteStore(store) if store else None
     runner = BenchmarkRunner(
@@ -61,4 +67,4 @@ async def evaluate_async(
         persist=persist,
     )
     n = trials if trials is not None else (repeats if repeats is not None else 1)
-    return await runner.run(agent, dataset, trials=n)
+    return await runner.run(agent, dataset, trials=n, inject=inject, robustness=robustness)

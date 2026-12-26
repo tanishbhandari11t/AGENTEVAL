@@ -14,7 +14,10 @@ from agenteval.adapters import resolve_agent
 from agenteval.analysis.autopsy import autopsy
 from agenteval.config import AgentEvalConfig
 from agenteval.discovery import discover
+from agenteval.datasets.custom import create_dataset, list_datasets
+from agenteval.inject import InjectPolicy, parse_inject
 from agenteval.metrics.compare import compare_runs
+from agenteval.robustness import parse_robustness
 from agenteval.runner.executor import BenchmarkRunner
 from agenteval.storage.sqlite import SQLiteStore
 
@@ -52,6 +55,8 @@ def run_server(*, host: str = "127.0.0.1", port: int = 8765, store_path: Path | 
                     return self._json(200, discover(root).to_dict())
                 if path == "/config":
                     return self._json(200, AgentEvalConfig.load().model_dump(mode="json"))
+                if path == "/datasets":
+                    return self._json(200, {"datasets": list_datasets()})
                 if path == "/runs":
                     return self._json(200, {"runs": store.list_runs()})
                 if path.startswith("/runs/"):
@@ -82,6 +87,9 @@ def run_server(*, host: str = "127.0.0.1", port: int = 8765, store_path: Path | 
                     left = store.load_run(payload["baseline"])
                     right = store.load_run(payload["candidate"])
                     return self._json(200, compare_runs(left, right).to_dict())
+                if path == "/datasets":
+                    created = create_dataset(str(payload.get("name") or "custom"))
+                    return self._json(200, {"path": str(created), "name": created.name})
                 if path == "/init":
                     cfg = AgentEvalConfig.load()
                     found = discover(payload.get("root"))
@@ -108,7 +116,29 @@ def run_server(*, host: str = "127.0.0.1", port: int = 8765, store_path: Path | 
             trials = int(payload.get("trials") or cfg.benchmark.trials or 1)
             evaluators = payload.get("evaluators") or cfg.benchmark.evaluators
             runner = BenchmarkRunner(evaluators=evaluators, persist=store)
-            result = asyncio.run(runner.run(agent, dataset, trials=trials))
+            inject_modes = parse_inject(payload.get("inject") or cfg.benchmark.inject)
+            inject_policy = (
+                InjectPolicy(
+                    modes=inject_modes,
+                    rate=float(payload.get("inject_rate") or cfg.benchmark.inject_rate or 1.0),
+                )
+                if inject_modes
+                else None
+            )
+            robustness = payload.get("robustness")
+            if robustness is None:
+                robustness = cfg.benchmark.robustness or None
+            elif isinstance(robustness, str):
+                robustness = parse_robustness(robustness)
+            result = asyncio.run(
+                runner.run(
+                    agent,
+                    dataset,
+                    trials=trials,
+                    inject=inject_policy,
+                    robustness=robustness,
+                )
+            )
             return result.to_dict()
 
     server = ThreadingHTTPServer((host, port), Handler)

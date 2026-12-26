@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Clean-path smoke checks for AGENTEVAL v0.4."""
+"""Clean-path smoke checks for AGENTEVAL v0.5."""
 
 from __future__ import annotations
 
@@ -62,6 +62,59 @@ def main() -> int:
     )
     run([py, "-m", "agenteval", "autopsy", ".agenteval/results/verify_weak.json"])
     run([py, "-m", "agenteval", "list-runs", "--store", ".agenteval/runs.db"])
+    run([py, "-m", "agenteval", "datasets"])
+    run(
+        [
+            py,
+            "-m",
+            "agenteval",
+            "run",
+            "--agent",
+            "examples.simple_agent:agent",
+            "--dataset",
+            "sample",
+            "--inject",
+            "error",
+            "--evaluators",
+            "task_success",
+            "--output",
+            ".agenteval/results/verify_inject.json",
+        ]
+    )
+    run(
+        [
+            py,
+            "-m",
+            "agenteval",
+            "run",
+            "--agent",
+            "examples.simple_agent:agent",
+            "--dataset",
+            "sample",
+            "--robustness",
+            "paraphrase",
+            "--evaluators",
+            "task_success",
+            "--output",
+            ".agenteval/results/verify_robust.json",
+        ]
+    )
+    run(
+        [
+            py,
+            "-m",
+            "agenteval",
+            "run",
+            "--adapter",
+            "mcp",
+            "--agent",
+            f"{py} examples/mcp_agent.py" if sys.platform != "win32" else "py -3 examples/mcp_agent.py",
+            "--dataset",
+            "sample",
+            "--evaluators",
+            "task_success",
+        ]
+    )
     print("\nverify_install: OK")
     return 0
 

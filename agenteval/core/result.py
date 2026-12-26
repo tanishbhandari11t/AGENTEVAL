@@ -50,6 +50,7 @@ class TaskResult(BaseModel):
     category: str | None = None
     difficulty: str | None = None
     capabilities: list[str] = Field(default_factory=list)
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
     @property
     def success(self) -> bool:

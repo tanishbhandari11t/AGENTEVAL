@@ -1,6 +1,20 @@
 # Changelog
 
+## 0.5.0 — Custom evals, fault injection, MCP, install path
+
+### Added
+- **PyPI packaging** — `pip install agenteval` with AgentEval-100 bundled in the wheel. Use this when you want the engine without cloning the repo.
+- **Custom datasets** — `agenteval new-dataset` / `agenteval datasets`. Scaffold JSONL suites under `.agenteval/datasets/` and score your own product tasks.
+- **Fault injection** — `--inject error,timeout,malformed,empty,delay` on `@trace_tool`. Use this to test recovery when tools fail, hang, or return garbage.
+- **Robustness** — `--robustness paraphrase,noise,case` plus `robustness_drop`. Use this to catch agents that only succeed on the original prompt wording.
+- **MCP stdio adapter** — `--adapter mcp` and `examples/mcp_agent.py`. Use this to evaluate MCP servers with the same traces, metrics, and autopsy as Python agents.
+- **Extension 0.5.0** — Install Engine, New Custom Dataset, dataset picker, inject/robustness modes.
+
+### Why this release
+v0.4 proved the harness. v0.5 makes it usable on real agents: install in one command, bring your own tasks, stress tools and prompts, and point AGENTEVAL at MCP.
+
 ## 0.4.0 — Production-ready evaluation infrastructure
+
 
 ### Added
 - Reference agents: `weak_agent`, `tool_agent`, `rag_agent`, `multi_step_agent`, `stochastic_agent`, `http_agent`

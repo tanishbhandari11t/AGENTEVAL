@@ -64,6 +64,15 @@ def render_run(console: Console, result: RunResult) -> None:
         table.add_row("Avg Cost", "unavailable")
     elif metrics.get("avg_cost") is not None:
         table.add_row("Avg Cost", f"${metrics['avg_cost']:.4f}")
+    if metrics.get("robustness_drop") is not None:
+        table.add_row("Robustness drop", f"{metrics['robustness_drop'] * 100:.1f}%")
+        table.add_row(
+            "Perturbed success",
+            f"{metrics.get('robustness_perturbed_success', 0) * 100:.1f}%",
+        )
+    injection = metrics.get("injection") or {}
+    if injection:
+        table.add_row("Injected tool faults", str(injection.get("injected", 0)))
     console.print(table)
 
     patterns = metrics.get("failure_patterns") or {}

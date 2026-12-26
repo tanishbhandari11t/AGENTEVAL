@@ -28,6 +28,8 @@ class Category(str, Enum):
     CODING = "coding"
     DATA_ANALYSIS = "data_analysis"
     MULTI_STEP = "multi_step"
+    CUSTOM = "custom"
+    SAFETY = "safety"
 
 
 class Difficulty(str, Enum):
@@ -111,6 +113,15 @@ class Task(BaseModel):
             payload["expected_output"] = payload.pop("expected")
         if "expected_answer" in payload and "expected_output" not in payload:
             payload["expected_output"] = payload.pop("expected_answer")
+        category = payload.get("category") or (payload.get("metadata") or {}).get("category")
+        if isinstance(category, str):
+            try:
+                Category(category.casefold())
+            except ValueError:
+                payload.setdefault("metadata", {})
+                if isinstance(payload["metadata"], dict):
+                    payload["metadata"]["category"] = category
+                payload["category"] = Category.CUSTOM.value
         if "expected_tools" in payload:
             expected_tools = payload.pop("expected_tools")
             payload.setdefault("tools", expected_tools)

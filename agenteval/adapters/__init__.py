@@ -13,6 +13,7 @@ from agenteval.adapters.base import AgentAdapter
 from agenteval.adapters.generic import GenericAdapter, as_agent
 from agenteval.adapters.http import HttpAdapter
 from agenteval.adapters.langgraph import LangGraphAdapter
+from agenteval.adapters.mcp import McpAdapter
 from agenteval.adapters.openai import OpenAIAdapter
 from agenteval.config import AgentConfig, AgentEvalConfig
 from agenteval.core.agent import Agent
@@ -41,6 +42,11 @@ def load_object(spec: str) -> Any:
 def resolve_from_config(config: AgentEvalConfig | AgentConfig) -> Agent:
     agent_cfg = config.agent if isinstance(config, AgentEvalConfig) else config
     adapter = (agent_cfg.adapter or "python").casefold()
+    if adapter == "mcp":
+        command = agent_cfg.entrypoint or agent_cfg.url
+        if not command:
+            raise ValueError("MCP adapter requires agent.entrypoint (stdio command)")
+        return McpAdapter(command, name=agent_cfg.name, tool=agent_cfg.mcp_tool)
     if adapter == "http":
         if not agent_cfg.url:
             raise ValueError("HTTP adapter requires agent.url")
@@ -73,6 +79,8 @@ def resolve_agent(
     config: AgentEvalConfig | None = None,
 ) -> Agent:
     if agent:
+        if adapter == "mcp" or agent.startswith("mcp:"):
+            return McpAdapter(agent)
         if adapter == "http" or (agent.startswith("http://") or agent.startswith("https://")):
             return HttpAdapter(agent)
         obj = load_object(agent)
@@ -99,6 +107,7 @@ __all__ = [
     "GenericAdapter",
     "HttpAdapter",
     "LangGraphAdapter",
+    "McpAdapter",
     "OpenAIAdapter",
     "as_agent",
     "load_object",

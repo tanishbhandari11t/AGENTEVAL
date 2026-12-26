@@ -18,8 +18,10 @@ from agenteval.datasets.loader import load_dataset
 from agenteval.datasets.schema import Dataset
 from agenteval.evaluators.base import Evaluator
 from agenteval.evaluators.registry import resolve_evaluators
+from agenteval.inject import InjectPolicy, injection_summary, parse_inject, start_injection, stop_injection
 from agenteval.metrics.aggregation import aggregate_run
 from agenteval.metrics.stats import enrich_with_statistics
+from agenteval.robustness import expand_robustness, parse_robustness, robustness_metrics
 
 ProgressCallback = Callable[[int, int, Task], None]
 
@@ -49,9 +51,43 @@ class BenchmarkRunner:
         on_progress: ProgressCallback | None = None,
         run_id: str | None = None,
         with_autopsy: bool = True,
+        inject: InjectPolicy | str | list[str] | dict[str, Any] | None = None,
+        robustness: str | list[str] | bool | None = None,
     ) -> RunResult:
         n = max(1, trials if trials is not None else (repeats if repeats is not None else 1))
         loaded = load_dataset(dataset)
+        kinds = parse_robustness(robustness)
+        if kinds:
+            loaded = expand_robustness(loaded, kinds)
+        policy = _coerce_inject(inject)
+        inject_token = start_injection(policy)
+        try:
+            return await self._run_loaded(
+                agent,
+                loaded,
+                n=n,
+                on_progress=on_progress,
+                run_id=run_id,
+                with_autopsy=with_autopsy,
+                kinds=kinds,
+            )
+        finally:
+            stop_injection(inject_token)
+            closer = getattr(agent, "close", None)
+            if callable(closer):
+                closer()
+
+    async def _run_loaded(
+        self,
+        agent: Agent,
+        loaded: Dataset,
+        *,
+        n: int,
+        on_progress: ProgressCallback | None,
+        run_id: str | None,
+        with_autopsy: bool,
+        kinds: list[str],
+    ) -> RunResult:
         rid = run_id or uuid.uuid4().hex[:12]
         agent_name = getattr(agent, "name", agent.__class__.__name__)
         adapter = self.adapter or getattr(agent, "adapter_name", None) or type(agent).__name__
@@ -97,6 +133,13 @@ class BenchmarkRunner:
         result.ended_at = datetime.now(timezone.utc)
         result.metrics = aggregate_run(result.tasks)
         result.metrics = enrich_with_statistics(result.metrics, result.tasks, trials=n)
+        result.metrics.update(robustness_metrics(result.tasks))
+        injection = injection_summary()
+        if injection:
+            result.metrics["injection"] = injection
+            result.config = {**result.config, "inject": injection, "robustness": kinds}
+        elif kinds:
+            result.config = {**result.config, "robustness": kinds}
         if with_autopsy:
             report = autopsy(result)
             result.metrics["failures"] = report.total_failures
@@ -145,7 +188,20 @@ class BenchmarkRunner:
             category=task.category.value if task.category else None,
             difficulty=task.difficulty.value if task.difficulty else None,
             capabilities=list(task.capabilities),
+            metadata=dict(task.metadata),
         )
+
+
+def _coerce_inject(inject: InjectPolicy | str | list[str] | dict[str, Any] | None) -> InjectPolicy | None:
+    if inject is None:
+        return None
+    if isinstance(inject, InjectPolicy):
+        return inject
+    if isinstance(inject, dict):
+        modes = parse_inject(inject.get("modes") or inject.get("inject"))
+        return InjectPolicy(modes=modes, rate=float(inject.get("rate", 1.0))) if modes else None
+    modes = parse_inject(inject)
+    return InjectPolicy(modes=modes) if modes else None
 
 
 def _as_output(value: Any) -> dict[str, Any]:
